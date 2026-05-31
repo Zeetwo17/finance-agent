@@ -1,0 +1,61 @@
+# =============================================================================
+# EVAL DATASET — STARTER QUESTIONS (5 of 50)
+#
+# IMPORTANT — GROUND TRUTH IS NOT YET VALIDATED.
+# Every expected_answer below is a VERIFY-ME placeholder drafted from memory.
+# You MUST validate every expected_answer against the actual SEC filing text
+# (the ingested 10-Ks) before trusting any eval numbers produced from this
+# file. Replace the "VERIFY AGAINST FILING:" prefix with the confirmed answer
+# once checked.
+#
+# Categories covered (one starter each): numeric_lookup, list_extraction,
+# comparison, trend, risk. The remaining 45 questions are added manually.
+# =============================================================================
+
+- id: q001
+  category: numeric_lookup
+  question: "What were Apple's total net sales in fiscal year 2024?"
+  expected_answer: >-
+    VERIFY AGAINST FILING: Apple FY2024 total net sales were approximately
+    $391 billion (about $391.0B per the consolidated statements of operations
+    in the FY2024 10-K), up slightly from roughly $383.3B in FY2023.
+
+- id: q002
+  category: list_extraction
+  question: "What are Microsoft's reportable operating segments in its most recent 10-K?"
+  expected_answer: >-
+    VERIFY AGAINST FILING: Microsoft reports three segments — Productivity and
+    Business Processes, Intelligent Cloud, and More Personal Computing — per
+    the segment information note in the most recent 10-K.
+
+- id: q003
+  category: comparison
+  question: >-
+    Which company grew total revenue faster in its most recently filed 10-K,
+    Microsoft or NVIDIA, and by approximately how much did each grow?
+  expected_answer: >-
+    VERIFY AGAINST FILING: NVIDIA grew far faster. NVIDIA's FY2025 revenue
+    roughly doubled year over year (approximately $130.5B, up about 114%),
+    while Microsoft's FY2024 revenue grew approximately 16% to about $245.1B.
+
+- id: q004
+  category: trend
+  question: >-
+    How has NVIDIA's Data Center revenue trended over its two most recent
+    fiscal years?
+  expected_answer: >-
+    VERIFY AGAINST FILING: NVIDIA's Data Center revenue rose sharply —
+    approximately $47.5B in FY2024 to approximately $115.2B in FY2025 (more
+    than doubling), driven by demand for AI/accelerated computing platforms.
+
+- id: q005
+  category: risk
+  question: "What are Apple's main risk factors in its most recent 10-K?"
+  expected_answer: >-
+    VERIFY AGAINST FILING: Apple's Item 1A highlights, among others:
+    macroeconomic and geopolitical conditions; intense competition; dependence
+    on outsourced manufacturing and a concentrated supply chain (much of it
+    in Asia); component supply and pricing; new product introduction risk;
+    legal and regulatory exposure including App Store/antitrust scrutiny;
+    cybersecurity and data privacy threats; IT system failures; intellectual
+    property risks; and reliance on carriers, partners and resellers.
