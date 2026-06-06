@@ -1,0 +1,44 @@
+# Render Blueprint for the Financial Research Agent backend.
+#
+# Secrets are declared with `sync: false` — set their values in the Render
+# dashboard before the first deploy; they are never stored in this file.
+#
+# Known limitation (free plan): the service sleeps after ~15 minutes idle and
+# the first request after sleep takes 30-60s to respond.
+
+services:
+  - type: web
+    name: finance-agent-backend
+    env: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      # ----- Secrets: set values in the Render dashboard -----
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      - key: SEC_USER_AGENT
+        sync: false
+      # ----- Non-secret configuration -----
+      - key: LLM_PROVIDER
+        value: openrouter
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: APP_ENV
+        value: production
+      # Replace with the deployed frontend URL, e.g. https://finance-agent.vercel.app
+      - key: CORS_ORIGINS
+        value: https://REPLACE-WITH-YOUR-APP.vercel.app
