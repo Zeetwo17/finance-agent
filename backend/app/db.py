@@ -22,7 +22,11 @@ engine = create_async_engine(
     pool_size=5,
     max_overflow=10,
     future=True,
-    connect_args={"ssl": _ssl_ctx},
+    connect_args={
+        "ssl": _ssl_ctx,
+        "statement_cache_size": 0,
+        "prepared_statement_cache_size": 0,
+    },
 )
 
 SessionLocal = async_sessionmaker(
